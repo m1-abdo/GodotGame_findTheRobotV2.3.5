@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3 uid="uid://bnf7qcjsfulsf"]
+
+[ext_resource type="Texture2D" uid="uid://bgb1x8bk6j7xa" path="res://assets/textures/game_atlas.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bd55vpa62s4x0" path="res://assets/textures/glow_texture.png" id="2"]
+[ext_resource type="Script" path="res://scripts/enemies/kreeper.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(8, 14)
+
+[sub_resource type="Animation" id="2"]
+resource_name = "move"
+length = 0.5
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, -1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(4, 321, 8, 15), Rect2(19, 321, 10, 15), Rect2(35, 323, 10, 13), Rect2(51, 321, 10, 15), Rect2(68, 320, 8, 16)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2rxva"]
+_data = {
+"move": SubResource("2")
+}
+
+[node name="kreeper" type="CharacterBody2D" groups=["killer", "krp"]]
+script = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.54902, 0.54902, 0.54902, 1)
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(4, 321, 8, 15)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_2rxva")
+}
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+texture = ExtResource("2")
+texture_scale = 0.06

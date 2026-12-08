@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/game_atlas.png" id="1"]
+
+[node name="shawk" type="StaticBody2D" groups=["killer"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(192, 45, 16, 4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(8, 2, 8, -1, 7, -1, 7, -2, 6, -2, 6, -1, 5, -1, 5, 1, 4, 1, 4, -1, 3, -1, 3, -2, 2, -2, 2, -1, 1, -1, 1, 1, 0, 1, 0, -1, -1, -1, -1, -2, -2, -2, -2, -1, -3, -1, -3, 1, -4, 1, -4, -1, -5, -1, -5, -2, -6, -2, -6, -1, -7, -1, -7, 1, -7, 2)

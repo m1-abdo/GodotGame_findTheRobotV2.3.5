@@ -1,0 +1,450 @@
+[gd_scene load_steps=25 format=3 uid="uid://ccnra68ergyxi"]
+
+[ext_resource type="Texture2D" uid="uid://bgb1x8bk6j7xa" path="res://assets/textures/game_atlas.png" id="1"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://bd55vpa62s4x0" path="res://assets/textures/glow_texture.png" id="3"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://d4kwxcuo7dh7v" path="res://assets/ui/start_game.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://de4wle0tpa3gw" path="res://assets/ui/quit_game.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bmw5vrbh1myqn" path="res://assets/ui/end_game.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dsjsoe7iwtha4" path="res://assets/ui/developer_label.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cdoy37itpkixv" path="res://assets/textures/black_overlay.png" id="12"]
+[ext_resource type="AudioStream" uid="uid://c6xa58avh0g0o" path="res://assets/audio/jump.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://dhhkccbkh0uj0" path="res://assets/audio/footsteps.mp3" id="14"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(9, 12.5)
+
+[sub_resource type="Animation" id="2"]
+resource_name = "hit"
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(1, 307, 15, 13), Rect2(17, 307, 15, 13), Rect2(33, 308, 15, 12), Rect2(49, 308, 13, 12)]
+}
+
+[sub_resource type="Animation" id="3"]
+length = 0.6
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 258, 13, 14), Rect2(17, 259, 13, 13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:shape:extents")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(4.5, 6.75), Vector2(4.5, 6.25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 0.5)]
+}
+
+[sub_resource type="Animation" id="4"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(17, 259, 13, 13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0.25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:shape:extents")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4.5, 6.5)]
+}
+
+[sub_resource type="Animation" id="5"]
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 0.5), Vector2(0, 0), Vector2(0, 0.5), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(1, 273, 13, 14), Rect2(17, 272, 13, 15), Rect2(33, 274, 13, 14), Rect2(49, 275, 12, 13), Rect2(65, 273, 11, 14), Rect2(81, 272, 11, 14), Rect2(97, 274, 12, 14), Rect2(113, 275, 13, 13)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iha8e"]
+_data = {
+"hit": SubResource("2"),
+"idle": SubResource("3"),
+"jump": SubResource("4"),
+"walk": SubResource("5")
+}
+
+[sub_resource type="RectangleShape2D" id="6"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="7"]
+size = Vector2(12, 16)
+
+[sub_resource type="Animation" id="8"]
+resource_name = "empty"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("harts:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(340, 147, 8, 8)]
+}
+
+[sub_resource type="Animation" id="9"]
+resource_name = "full"
+length = 0.001
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("harts:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(436, 147, 8, 8)]
+}
+
+[sub_resource type="Animation" id="10"]
+resource_name = "fusa"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("harts:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(404, 147, 8, 8)]
+}
+
+[sub_resource type="Animation" id="11"]
+resource_name = "sasa"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("harts:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(372, 147, 8, 8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ml2kp"]
+_data = {
+"empty": SubResource("8"),
+"full": SubResource("9"),
+"fusa": SubResource("10"),
+"sasa": SubResource("11")
+}
+
+[node name="player" type="CharacterBody2D" groups=["cvcv", "player"]]
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_iha8e")
+}
+
+[node name="earth" type="Area2D" parent="."]
+collision_layer = 33
+collision_mask = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="earth"]
+position = Vector2(8, 4)
+shape = SubResource("6")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(0.2, 0.2)
+color = Color(0.655273, 0.919205, 1, 1)
+energy = 0.8
+shadow_enabled = true
+texture = ExtResource("3")
+texture_scale = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.784314, 0.784314, 0.784314, 1)
+position = Vector2(0, 1)
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(17, 259, 13, 13)
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13")
+volume_db = 1.0
+
+[node name="WalkSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14")
+volume_db = -70.396
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1.25)
+limit_left = 0
+limit_top = -180
+limit_right = 8160
+limit_bottom = 1488
+script = ExtResource("4")
+
+[node name="Timer" type="Timer" parent="Camera2D"]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8193
+collision_mask = 8193
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("7")
+
+[node name="harts" type="Sprite2D" parent="."]
+modulate = Color(0.784314, 0.784314, 0.784314, 1)
+position = Vector2(7.10543e-15, -10)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(436, 147, 8, 8)
+
+[node name="harts_anim" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ml2kp")
+}
+
+[node name="End" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2" type="Sprite2D" parent="End"]
+self_modulate = Color(1, 1, 1, 0.588235)
+position = Vector2(11.9998, 17.9999)
+scale = Vector2(500, 300)
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(454, 149, 4, 4)
+
+[node name="Control" type="Control" parent="End"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -500.0
+offset_top = -280.0
+offset_right = -460.0
+offset_bottom = -240.0
+
+[node name="PlayAgin" type="Button" parent="End/Control"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 234.0
+offset_right = 296.0
+offset_bottom = 270.0
+scale = Vector2(3, 3)
+icon = ExtResource("5")
+
+[node name="Button" type="Button" parent="End/Control"]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 350.0
+offset_right = 296.0
+offset_bottom = 386.0
+scale = Vector2(3, 3)
+icon = ExtResource("6")
+
+[node name="Sprite2D" type="Sprite2D" parent="End/Control"]
+position = Vector2(488, 170)
+scale = Vector2(15, 15)
+texture = ExtResource("8")
+
+[node name="pixil-frame-0 (2)" type="Sprite2D" parent="End/Control"]
+position = Vector2(570.5, 351.5)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("10")
+
+[node name="ControlPT" type="Control" parent="End"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -266.0
+offset_top = -12.0
+offset_right = -266.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameTT" type="Control" parent="End/ControlPT"]
+anchors_preset = 0
+offset_left = -2.0
+offset_top = -8.0
+offset_right = -2.0
+offset_bottom = -8.0
+
+[node name="Timer" type="Timer" parent="End/ControlPT/GameTT"]
+wait_time = 0.1
+autostart = true
+
+[node name="Label" type="Label" parent="End/ControlPT/GameTT"]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 4.0
+offset_right = 396.0
+offset_bottom = 18.0
+scale = Vector2(1.5, 1.5)
+text = "asd"
+
+[node name="Label2" type="Label" parent="End/ControlPT/GameTT"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 4.0
+offset_right = 316.0
+offset_bottom = 18.0
+scale = Vector2(1.5, 1.5)
+text = "Time :"
+
+[node name="Pused" type="Timer" parent="."]
+
+[node name="Black2" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.588235)
+position = Vector2(11.9998, 17.9999)
+scale = Vector2(500, 300)
+texture = ExtResource("12")
+region_enabled = true
+region_rect = Rect2(454, 149, 4, 4)
+
+[node name="mAI" type="RayCast2D" parent="."]
+rotation = -1.5708
+
+[connection signal="body_entered" from="earth" to="." method="_on_earth_body_entered"]
+[connection signal="body_exited" from="earth" to="." method="_on_earth_body_exited"]
+[connection signal="timeout" from="Camera2D/Timer" to="Camera2D" method="_on_Timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="pressed" from="End/Control/PlayAgin" to="." method="_on_PlayAgin_pressed"]
+[connection signal="pressed" from="End/Control/Button" to="." method="_on_Button_pressed"]
+[connection signal="timeout" from="End/ControlPT/GameTT/Timer" to="." method="_on_Timer_timeout"]
+[connection signal="timeout" from="Pused" to="." method="_on_Pused_timeout"]
